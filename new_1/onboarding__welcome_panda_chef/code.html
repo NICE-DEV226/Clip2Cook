@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Onboarding: Welcome Panda Chef</title>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#f28c26",
+                "background-light": "#fcfaf8",
+                "background-dark": "#221910",
+                "chocolate": "#1c140d",
+              },
+              fontFamily: {
+                "display": ["Plus Jakarta Sans", "sans-serif"]
+              },
+              borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-chocolate dark:text-white transition-colors duration-300">
+<!-- Main Container (iPhone Pro Max Aspect Ratio/Simulation) -->
+<div class="relative mx-auto flex h-auto min-h-screen max-w-[430px] flex-col overflow-x-hidden bg-background-light dark:bg-background-dark">
+<!-- Top App Bar (iOS Style) -->
+<div class="flex items-center p-4 pb-2 justify-between">
+<div class="w-12"></div> <!-- Spacer for symmetry -->
+<h2 class="text-chocolate dark:text-white text-sm font-bold uppercase tracking-[0.1em] leading-tight flex-1 text-center">The Panda Chef</h2>
+<div class="w-12 text-right">
+<button class="text-chocolate/60 dark:text-white/60 text-sm font-medium">Skip</button>
+</div>
+</div>
+<!-- Headline Text -->
+<div class="px-6 pt-8 pb-4">
+<h1 class="text-chocolate dark:text-white tracking-tight text-[32px] font-bold leading-tight text-center">
+                Turn any cooking video into a real recipe
+            </h1>
+</div>
+<!-- Mascot / Header Image Section -->
+<div class="relative flex-1 flex items-center justify-center px-4">
+<div class="relative w-full aspect-square max-w-[340px]">
+<!-- Panda Chef Mascot Illustration -->
+<div class="w-full h-full bg-center bg-no-repeat bg-contain flex flex-col justify-center items-center overflow-hidden" data-alt="Friendly Panda Chef mascot wearing a white toque and apron holding a smartphone" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB2_taC3wH0Pq5YTvh_lqhAms_UG7ByR3qJfvnFnnqGZVNSR1KZYIONvxZvr8lciotpIoWaBEH3DbpSJ3hCvE4Uj2ABtvmUAWsNqHCb902xEpkQP3NyTRU3Lk3wT0Q72NVkrUnwcIytXeNbAPMxinZzZtCRXLSA13tquygyFKlakDXxDYjoa0W1rU7xfxdlIqkuJOABX7eQTTzlrFtLzmUuXNfJZdnVFRjcrIpuIhnxuI6bf0PuKjPDXTrRRiMKO3t3Hjw9_HYT004");'>
+<!-- Nested Smartphone UI Mockup (Held by Panda) -->
+<div class="absolute bottom-12 right-8 w-24 h-44 bg-chocolate rounded-xl border-4 border-white shadow-2xl overflow-hidden flex flex-col">
+<!-- Blurred Pasta Video on Phone -->
+<div class="flex-1 bg-center bg-cover bg-no-repeat grayscale-[20%]" data-alt="Blurred delicious pasta video on a smartphone screen" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDSGSH0XAyZYWY9wvk1iGxM6haxaoxx1bI2gySmctwXRPiAFSffYgCjFy7_LDg7I9hOLXV-hvPxwAJb3JnSaKfSYASG5RqS9KZkgTBOAbACYxXiQ3q3D6d6npQXFG6aH22ShFtqpn9USlx4xfhKWA8hCro_iXMXyR73efr9Jxv8MK374KMRqDonV9k3dDExqhdUl9TcQfubTw5cUhOReyd8_4rDIX0kWxP8lkI75E_eqnDLbItAN8rqEg8TvGyRFVss-dtTV0M41pE"); filter: blur(1px);'>
+</div>
+<div class="h-6 bg-white/10 flex items-center justify-center">
+<div class="w-8 h-1 bg-white/40 rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Description / Body Text -->
+<div class="px-8 pt-4 pb-2">
+<p class="text-chocolate/80 dark:text-white/80 text-base font-normal leading-relaxed text-center">
+                The Panda Chef uses AI to extract ingredients and steps from your favorite social media clips instantly.
+            </p>
+</div>
+<!-- Page Indicators -->
+<div class="flex w-full flex-row items-center justify-center gap-2 py-6">
+<div class="h-2 w-6 rounded-full bg-primary"></div>
+<div class="h-2 w-2 rounded-full bg-primary/20 dark:bg-white/20"></div>
+<div class="h-2 w-2 rounded-full bg-primary/20 dark:bg-white/20"></div>
+</div>
+<!-- Action Button (Bottom) -->
+<div class="px-6 pb-12">
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold text-lg py-4 rounded-xl shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2">
+                Get Started
+                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<!-- Home Indicator (Visual) -->
+<div class="w-32 h-1 bg-chocolate/10 dark:bg-white/10 mx-auto mb-2 rounded-full"></div>
+</div>
+</body></html>

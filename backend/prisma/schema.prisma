@@ -1,0 +1,102 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum SubscriptionTier {
+  FREE
+  PREMIUM
+}
+
+enum VideoStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+model User {
+  id              String           @id @default(uuid())
+  email           String           @unique
+  password        String
+  name            String?
+  avatarUrl       String?
+  role            Role             @default(USER)
+  subscriptionTier SubscriptionTier @default(FREE)
+  isPremium       Boolean          @default(false) @map("is_premium")
+  subscriptionExpireAt DateTime?   @map("subscription_expire_at")
+  quotaUsed       Int              @default(0)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  videos          Video[]
+  recipes         Recipe[]
+  shoppingLists   ShoppingList[]
+  subscription    Subscription?
+}
+
+model Video {
+  id             String      @id @default(uuid())
+  userId         String
+  user           User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  originalUrl    String // URL of the uploaded video
+  status         VideoStatus @default(PENDING)
+  duration       Int?        // In seconds
+  analysisResult Json?       // Store the AI output here
+  processingCost Int         @default(1) // Quota cost
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+  
+  generatedRecipe Recipe?
+}
+
+model Recipe {
+  id           String   @id @default(uuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  videoId      String?  @unique
+  video        Video?   @relation(fields: [videoId], references: [id])
+  
+  title        String
+  description  String?
+  ingredients  Json     // Array of strings or objects
+  steps        Json     // Array of strings
+  isFavorite   Boolean  @default(false)
+  
+  imageUrl     String?
+  
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model ShoppingList {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items     Json     // Simple list of items for MVP
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Subscription {
+  id        String           @id @default(uuid())
+  userId    String           @unique
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tier      SubscriptionTier
+  status    String           // active, canceled, past_due
+  startDate DateTime         @default(now())
+  endDate   DateTime?
+  
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+}

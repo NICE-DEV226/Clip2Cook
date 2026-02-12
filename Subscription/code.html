@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Noto+Sans:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f2740d",
+                        "background-light": "#fcfaf8",
+                        "basil-green": "#22C55E",
+                        "chocolate": "#3d2b1f",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .premium-card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(242, 116, 13, 0.15);
+        }
+        .main-button-shadow {
+            box-shadow: 0 4px 14px 0 rgba(242, 116, 13, 0.4);
+        }
+        .selected-tier {
+            @apply border-primary bg-primary/5;
+        }
+        .unselected-tier {
+            @apply border-[#e8dace] bg-white;
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light text-chocolate antialiased">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden pb-10">
+<div class="flex items-center p-4 justify-between">
+<div class="text-chocolate flex size-12 shrink-0 items-center cursor-pointer">
+<span class="material-symbols-outlined">close</span>
+</div>
+<h2 class="text-chocolate text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-12">Panda Chef Premium Plans</h2>
+</div>
+<div class="px-4 py-2">
+<div class="w-full bg-center bg-no-repeat bg-cover flex flex-col justify-end overflow-hidden rounded-xl min-h-64 bg-primary/10 relative" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDTD_l9IUGVy25LpzfrTvTsrFwxv95UIkK8em4cJXTr41uxNGUQS3gGdFEGN_6Qo7ILpy3w_lJP-r4Qzgtysy8j4yFvsTOMOAmo9GfOYevTK6rjLIzqSeMq9h7h9HvkG0z4YrrNr-XqZY-M6Wxz2xuCIVHeN3zuoZh0hA-bJjm-nSGPQLI4NxyqWlYeAgKtPyPMDtQAmnute94rMS6yWMWPS51PhsdmeltPpwwRGlVMuH09bDI7dHHRkg5UlbvtXzG1COza4cQDHdI");'>
+<div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+<div class="relative p-6 text-white">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-yellow-400 fill-1">stars</span>
+<span class="text-xs font-bold uppercase tracking-widest">Exclusive Access</span>
+</div>
+</div>
+</div>
+</div>
+<div class="px-6 py-6 text-center">
+<h1 class="text-chocolate tracking-tight text-3xl font-extrabold leading-tight">
+                Unlock the full potential of Panda Chef
+            </h1>
+<p class="text-chocolate/60 text-sm mt-2 font-medium">Join thousands of smart home chefs</p>
+</div>
+<div class="px-6 pb-6">
+<div class="grid grid-cols-2 gap-x-4 gap-y-3">
+<div class="flex items-center gap-2 text-sm font-semibold">
+<span class="material-symbols-outlined text-basil-green font-bold text-lg">check_circle</span>
+                    Unlimited Analyses
+                </div>
+<div class="flex items-center gap-2 text-sm font-semibold">
+<span class="material-symbols-outlined text-basil-green font-bold text-lg">check_circle</span>
+                    Smart Grocery Lists
+                </div>
+<div class="flex items-center gap-2 text-sm font-semibold">
+<span class="material-symbols-outlined text-basil-green font-bold text-lg">check_circle</span>
+                    Full History
+                </div>
+<div class="flex items-center gap-2 text-sm font-semibold">
+<span class="material-symbols-outlined text-basil-green font-bold text-lg">check_circle</span>
+                    No Ads
+                </div>
+</div>
+</div>
+<div class="flex flex-col gap-4 px-4 py-2">
+<label class="relative flex items-center justify-between p-5 rounded-xl border-2 border-[#e8dace] bg-white cursor-pointer transition-all active:scale-[0.99]">
+<input class="hidden" name="plan" type="radio"/>
+<div class="flex flex-col">
+<span class="text-stone-500 text-xs font-bold uppercase tracking-wider">Monthly</span>
+<div class="flex items-baseline gap-1 mt-1">
+<span class="text-2xl font-black text-chocolate">$9.99</span>
+<span class="text-stone-400 text-sm">/ month</span>
+</div>
+</div>
+<div class="size-6 rounded-full border-2 border-[#e8dace] flex items-center justify-center">
+<div class="size-3 rounded-full bg-primary opacity-0"></div>
+</div>
+</label>
+<label class="relative flex items-center justify-between p-5 rounded-xl border-2 border-primary bg-primary/5 premium-card-shadow cursor-pointer transition-all active:scale-[0.99]">
+<input checked="" class="hidden" name="plan" type="radio"/>
+<div class="absolute -top-3 right-6">
+<span class="bg-basil-green text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">Save 17%</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="text-primary text-xs font-bold uppercase tracking-wider">Yearly</span>
+<span class="bg-primary/10 text-primary text-[10px] px-2 py-0.5 rounded font-bold uppercase">Best Value</span>
+</div>
+<div class="flex items-baseline gap-1 mt-1">
+<span class="text-2xl font-black text-chocolate">$99.99</span>
+<span class="text-stone-400 text-sm">/ year</span>
+</div>
+</div>
+<div class="size-6 rounded-full border-2 border-primary flex items-center justify-center">
+<div class="size-3 rounded-full bg-primary"></div>
+</div>
+</label>
+</div>
+<div class="flex flex-col px-4 pt-8 pb-4 gap-4">
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 px-5 bg-primary text-white text-lg font-bold leading-normal tracking-[0.015em] main-button-shadow active:scale-[0.98] transition-all">
+<span class="truncate">Go Premium</span>
+</button>
+<p class="text-center text-xs font-medium text-chocolate/60">
+                Cancel anytime. Secure payment via App Store.
+            </p>
+</div>
+<div class="flex flex-col items-center gap-4 px-4 mt-auto">
+<button class="text-chocolate text-sm font-bold underline decoration-chocolate/20">
+                Restore Purchase
+            </button>
+<div class="flex gap-4 text-[10px] text-chocolate/40 uppercase tracking-widest font-bold">
+<a href="#">Terms</a>
+<span>•</span>
+<a href="#">Privacy</a>
+</div>
+</div>
+<div class="h-6"></div>
+</div>
+
+</body></html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f28c26",
+                        "background-light": "#fcfaf8",
+                        "background-dark": "#221910",
+                        "chocolate": "#1c140d",
+                        "muted-brown": "#9b734b",
+                        "yt-red": "#FF0000",
+                        "tt-black": "#010101"
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<title>Onboarding: Multi-Platform Analysis</title>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-chocolate dark:text-white transition-colors duration-300">
+<div class="relative flex h-screen w-full flex-col overflow-x-hidden max-w-[480px] mx-auto bg-background-light dark:bg-background-dark">
+<div class="flex items-center p-4 justify-end">
+<button class="flex items-center justify-end">
+<p class="text-muted-brown dark:text-primary text-base font-bold leading-normal tracking-[0.015em] shrink-0">Skip</p>
+</button>
+</div>
+<div class="flex-grow flex flex-col items-center justify-center px-4">
+<div class="@container w-full max-w-[400px]">
+<div class="relative aspect-square w-full rounded-xl overflow-hidden bg-white dark:bg-[#2d2116] shadow-sm flex items-center justify-center">
+<div class="absolute inset-0 opacity-10 dark:opacity-20 pointer-events-none">
+<svg height="100%" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="20" id="grid" patternUnits="userSpaceOnUse" width="20">
+<path d="M 20 0 L 0 0 0 20" fill="none" stroke="currentColor" stroke-width="0.5"></path>
+</pattern>
+</defs>
+<rect fill="url(#grid)" height="100%" width="100%"></rect>
+</svg>
+</div>
+<div class="relative z-10 flex flex-col items-center justify-center w-full h-full p-8 text-center">
+<div class="w-48 h-48 bg-cover bg-center mb-4 rounded-full border-4 border-primary/20 relative z-20" data-alt="Panda chef mascot interacting with platforms" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDm6XnIQm3oN1wE0id6w19w-J7jGVQVDdVtphqoP3GrN9pklHjd9kHNA714lJfkkgncql_6e18KDas4bmb4eCxCWMC_CkHGtLHukdqjY8xWb5MBAu3fq2Hnxe0ofkjpPyMN_LYjGHH8VsInTS_4hR9ysh3TdX917ShCD4_DxweoXOb6wLC92oPug7f-QiuppIdfcuqU76-aN0JOUNRKwys-3RVQjrReacMpHVspCF1E3jAmoJYwF6jxay-Pf_lx-xdtA9wWtYytLyg");'>
+</div>
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="absolute w-full h-1 bg-primary/40 blur-sm top-1/2 -translate-y-12"></div>
+<div class="absolute top-24 left-8 w-14 h-10 bg-white dark:bg-zinc-800 rounded-lg shadow-md border border-zinc-100 dark:border-zinc-700 rotate-[-12deg] flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-primary text-sm">play_circle</span>
+</div>
+<div class="absolute top-12 right-10 w-16 h-12 bg-white dark:bg-zinc-800 rounded-lg shadow-md border border-zinc-100 dark:border-zinc-700 rotate-[8deg] flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-primary">video_library</span>
+</div>
+<div class="absolute top-32 right-12 w-12 h-12 bg-white dark:bg-zinc-800 rounded-xl shadow-lg border border-zinc-100 dark:border-zinc-700 flex flex-col items-center justify-center rotate-[-5deg] z-30">
+<svg class="w-8 h-8 text-[#FF0000]" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"></path>
+</svg>
+</div>
+<div class="absolute bottom-28 left-12 w-12 h-12 bg-white dark:bg-zinc-800 rounded-xl shadow-lg border border-zinc-100 dark:border-zinc-700 flex flex-col items-center justify-center rotate-[10deg] z-30">
+<svg class="w-8 h-8 text-[#010101] dark:text-white" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.59-1.01v7.65a5.52 5.52 0 1 1-6.12-5.46c.16-.02.32-.02.48-.02.01-.01.01-.01.02-.02v4.03c-.15 0-.3-.01-.45-.01a1.49 1.49 0 1 0 1.49 1.49c0-.01 0-.01 0-.02V.02z"></path>
+</svg>
+</div>
+<div class="absolute bottom-20 right-20 w-12 h-12 bg-primary/10 rounded-full border border-primary/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-xl">insights</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="px-6 py-6 text-center">
+<h2 class="text-chocolate dark:text-white tracking-tight text-[28px] font-extrabold leading-tight pb-3">
+                YouTube or TikTok.<br/>I've got you covered.
+            </h2>
+<p class="text-muted-brown dark:text-gray-400 text-base font-medium leading-relaxed max-w-xs mx-auto">
+                Paste any video link or upload. Our AI Panda Chef decodes recipes from your favorite platforms instantly.
+            </p>
+</div>
+<div class="pb-10 px-4 flex flex-col items-center">
+<div class="flex w-full flex-row items-center justify-center gap-3 py-6">
+<div class="h-2 w-2 rounded-full bg-primary/20 dark:bg-gray-700"></div>
+<div class="h-2.5 w-6 rounded-full bg-primary"></div>
+<div class="h-2 w-2 rounded-full bg-primary/20 dark:bg-gray-700"></div>
+</div>
+<div class="w-full max-w-[400px] flex">
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 px-5 flex-1 bg-primary text-white shadow-lg shadow-primary/20 hover:scale-[0.98] transition-transform active:scale-95">
+<span class="truncate text-lg font-bold">Next</span>
+<span class="material-symbols-outlined ml-2">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="h-5 bg-background-light dark:bg-background-dark"></div>
+</div>
+
+</body></html>

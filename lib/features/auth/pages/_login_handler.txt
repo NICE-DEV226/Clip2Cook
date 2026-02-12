@@ -1,0 +1,44 @@
+  Future<void> _handleLogin() async {
+    setState(() {
+      _errorMessage = null;
+      _isLoading = true;
+    });
+
+    final email = _emailController.text.trim();
+    final password = _passwordController.text;
+
+    if (email.isEmpty || password.isEmpty) {
+      setState(() {
+        _errorMessage = 'Please enter both email and password';
+        _isLoading = false;
+      });
+      return;
+    }
+
+    final result = await _authService.login(
+      email: email,
+      password: password,
+    );
+
+    if (!mounted) return;
+
+    setState(() {
+      _isLoading = false;
+    });
+
+    if (result['success']) {
+      // Check if user has completed onboarding
+      final hasOnboarded = await _authService.hasCompletedOnboarding();
+      if (!mounted) return;
+      
+      if (hasOnboarded) {
+        context.go('/ai-recipe-finder');
+      } else {
+        context.go('/onboarding/welcome');
+      }
+    } else {
+      setState(() {
+        _errorMessage = result['message'] ?? 'Login failed';
+      });
+    }
+  }
