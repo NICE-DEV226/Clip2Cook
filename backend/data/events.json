@@ -1,0 +1,42 @@
+{
+  "events": [
+    {
+      "id": "7cea42c8-81b7-468e-a109-e91a7fdb52a8",
+      "type": "NEW_USER",
+      "userId": "anonymous_user_android",
+      "metadata": {
+        "tier": "FREE"
+      },
+      "timestamp": "2026-02-13T03:00:03.950Z"
+    },
+    {
+      "id": "m1",
+      "type": "NEW_USER",
+      "userId": "user_888",
+      "metadata": {
+        "tier": "FREE"
+      },
+      "timestamp": "2026-01-21T18:00:39.766Z"
+    },
+    {
+      "id": "m2",
+      "type": "TIER_UPGRADED",
+      "userId": "user_777",
+      "metadata": {
+        "from": "FREE",
+        "to": "PRO"
+      },
+      "timestamp": "2026-01-21T18:00:39.776Z"
+    },
+    {
+      "id": "m3",
+      "type": "QUOTA_REACHED",
+      "userId": "user_123",
+      "metadata": {
+        "usage": 3,
+        "limit": 3
+      },
+      "timestamp": "2026-01-21T18:00:39.776Z"
+    }
+  ]
+}

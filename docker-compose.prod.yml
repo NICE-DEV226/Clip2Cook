@@ -1,0 +1,82 @@
+version: '3.8'
+
+services:
+  clip2cook-backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: clip2cook-backend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOST=0.0.0.0
+      # ⚠️ IMPORTANT: Set these in .env file on your VPS (never commit real keys)
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - SECURE_API_KEY=${SECURE_API_KEY}
+      - ADMIN_API_KEY=${ADMIN_API_KEY}
+      - SUPABASE_URL=${SUPABASE_URL}
+      - ANON_KEY=${ANON_KEY}
+      - DATABASE_URL=${DATABASE_URL}
+      - DIRECT_URL=${DIRECT_URL}
+      # Timeouts (generous for video processing)
+      - TIMEOUT_DOWNLOAD=60000
+      - TIMEOUT_FFMPEG=30000
+      - TIMEOUT_GEMINI=180000
+      - TIMEOUT_GLOBAL=300000
+      # Limits
+      - MAX_VIDEO_SIZE_MB=100
+      - MAX_AUDIO_SIZE_MB=20
+    volumes:
+      # Persistent data (survives container restarts)
+      - clip2cook-cache:/app/data/cache
+      - clip2cook-users:/app/data/users
+    tmpfs:
+      # In-memory temp storage for video processing (auto-cleaned, fast I/O)
+      - /tmp:size=500M,mode=1777
+    networks:
+      - clip2cook-network
+    healthcheck:
+      test: [ "CMD", "node", "-e", "require('http').get('http://localhost:3000/health', (r) => process.exit(r.statusCode === 200 ? 0 : 1))" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: '1.0'
+        reservations:
+          memory: 512M
+          cpus: '0.5'
+
+  # Nginx reverse proxy
+  nginx:
+    image: nginx:alpine
+    container_name: clip2cook-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      clip2cook-backend:
+        condition: service_healthy
+    networks:
+      - clip2cook-network
+
+volumes:
+  clip2cook-cache:
+    driver: local
+  clip2cook-users:
+    driver: local
+
+networks:
+  clip2cook-network:
+    driver: bridge
