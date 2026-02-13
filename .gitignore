@@ -8,11 +8,6 @@ node_modules/
 .env.production
 .env.staging
 backend/.env
-flutter-app/.env
-
-# Embedded repositories (will be handled separately)
-admin-dashboard/
-flutter-app/
 
 # API Keys et secrets (SÉCURITÉ)
 **/secrets/
@@ -112,6 +107,31 @@ dist/
 build/
 out/
 
+# Flutter build outputs (keep source code)
+flutter-app/build/
+flutter-app/.dart_tool/
+flutter-app/.flutter-plugins
+flutter-app/.flutter-plugins-dependencies
+flutter-app/.packages
+
+# Android build outputs
+flutter-app/android/app/debug
+flutter-app/android/app/profile
+flutter-app/android/app/release
+flutter-app/android/.gradle/
+flutter-app/android/captures/
+flutter-app/android/gradlew
+flutter-app/android/gradlew.bat
+flutter-app/android/local.properties
+flutter-app/android/**/GeneratedPluginRegistrant.java
+
+# iOS build outputs
+flutter-app/ios/Runner.xcworkspace/
+flutter-app/ios/Runner.xcodeproj/
+flutter-app/ios/.symlinks/
+flutter-app/ios/Flutter/Generated.xcconfig
+flutter-app/ios/Flutter/flutter_export_environment.sh
+
 # Cache et données temporaires
 backend/data/cache/
 backend/data/users.json
@@ -129,3 +149,6 @@ backend/*-player-script.js
 # Deployment
 deploy.log
 deployment.log
+
+# Kiro IDE files (development only)
+.kiro/
